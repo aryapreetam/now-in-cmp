@@ -1,30 +1,25 @@
-<h1 align="center">Now in Android KMP</h1>
+<h1 align="center">Now in Compose Multiplatform</h1>
 
 <p align="center">
   <a href="https://opensource.org/licenses/Apache-2.0"><img alt="License" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg"/></a>
   <a href="https://android-arsenal.com/api?level=24"><img alt="API" src="https://img.shields.io/badge/API-24%2B-brightgreen.svg?style=flat"/></a>
   <a href="https://kotlinlang.org/docs/multiplatform.html"><img alt="Kotlin Multiplatform" src="https://img.shields.io/badge/Kotlin-Multiplatform-7F52FF.svg"/></a>
-  <a href="https://github.com/skydoves"><img alt="Profile" src="https://skydoves.github.io/badges/skydoves.svg"/></a>
-  <a href="https://skydoves.github.io/nowinandroid-kmp/"><img alt="Web demo" src="https://img.shields.io/badge/Web-Live%20Demo-4285F4.svg"/></a>
+  <a href="https://aryapreetam.github.io/now-in-cmp"><img alt="Web demo" src="https://img.shields.io/badge/Web-Live%20Demo-4285F4.svg"/></a>
 </p>
 
 <p align="center">
-📱 Now in Android KMP is a full Kotlin Multiplatform port of Google's Now in Android sample, running the same screens, ViewModels, navigation, and data layer on <b>Android, iOS, desktop, and the browser</b> from one shared codebase.
+📱 Now in CMP is a full Kotlin Multiplatform port of Google's Now in Android sample, running the same screens, ViewModels, navigation, and data layer on <b>Android, iOS, desktop, and the browser</b> from one shared codebase.
 </p>
 
 <p align="center">
-🌐 <b><a href="https://skydoves.github.io/nowinandroid-kmp/">Open the web demo</a></b> to run the app right now, no install. It is the wasm build of this repository, published from <code>main</code> on every push.
+🌐 <b><a href="https://aryapreetam.github.io/now-in-cmp">Open the web demo</a></b> to run the app right now, no install. It is the wasm build of this repository, published from <code>main</code> on every push.
 </p>
 
 > [!IMPORTANT]
-> This project is a port of [**Now in Android**](https://github.com/android/nowinandroid), designed and built by the Android team at Google and licensed under Apache 2.0. All of the product design, the app's content, its architecture guidance, and its demo data come from that project. This repository only moves it onto Kotlin Multiplatform; the original is the reference implementation and the place to look for the canonical Android version.
+> This repository is forked from [**nowinandroid-kmp**](https://skydoves.github.io/nowinandroid-kmp/) ([`skydoves/nowinandroid-kmp`](https://github.com/skydoves/nowinandroid-kmp)), downgraded to **Kotlin `2.3.21`** and **Compose Multiplatform `1.10.1`** for [**Luta**](https://github.com/aryapreetam/luta) plugin testing.
 
 > [!NOTE]
-> Every migration decision can be diffed against the source it came from. The upstream app is not
-> vendored here, it is its own repository, so clone it wherever you like:
-> `git clone https://github.com/android/nowinandroid.git`. The port was made against
-> [`12f80da`](https://github.com/android/nowinandroid/commit/12f80da6518e161ed16a06a68e71fb8a873576d6),
-> which is the commit to check out for a like-for-like diff.
+> The upstream port is based on Google's [**Now in Android**](https://github.com/android/nowinandroid) (commit [`12f80da`](https://github.com/android/nowinandroid/commit/12f80da6518e161ed16a06a68e71fb8a873576d6)), which provides the product design, content, architecture guidance, and demo data.
 
 <p align="center">
 <img src="previews/screenshot.png"/>
@@ -39,33 +34,9 @@ The same design system, feature modules, and data layer produce four application
 | Android | `app/androidApp` | `./gradlew :app:androidApp:installDebug` |
 | iOS | `app/iosApp` | `./scripts/generate-xcodeproj.sh` then open `app/iosApp/NowInAndroid.xcodeproj` |
 | Desktop | `app/desktopApp` | `./gradlew :app:desktopApp:run` |
-| Web | `app/webApp` | `./gradlew :app:webApp:wasmJsBrowserDevelopmentRun`, or open the [live demo](https://skydoves.github.io/nowinandroid-kmp/) |
+| Web | `app/webApp` | `./gradlew :app:webApp:wasmJsBrowserDevelopmentRun`, or open the [live demo](https://aryapreetam.github.io/now-in-cmp) |
 
 The iOS project is generated from `app/iosApp/project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen), and its "Compile Kotlin" build phase runs `:app:shared:embedAndSignAppleFrameworkForXcode`.
-
-<a href="https://www.android.skydoves.me/">
-<img src="https://github.com/user-attachments/assets/e014ce01-3461-40af-bb2a-eb44f3f55f36" width="13%" align="right"/>
-</a>
-
-## 📘 Manifest Android Interview
-
-[Manifest Android Interview](https://android.skydoves.me/) is a comprehensive guide designed to enhance your Android development expertise through 108 interview questions with detailed answers, 162 additional practical questions, and 50+ "Pro Tips for Mastery" sections. The interview questions primarily focus on Android development—including the Framework, UI, Jetpack Libraries, and Business Logic—as well as Jetpack Compose, covering Fundamentals, Runtime, and UI.
-
-<a href="https://howcomposeworks.com/">
-<img src="https://github.com/user-attachments/assets/0f0f72fc-49ce-48b5-b3dd-f2c04e907f80" width="13%" align="right"/>
-</a>
-
-## 📗 Jetpack Compose Mechanisms Book
-
-[Jetpack Compose Mechanisms](https://howcomposeworks.com/) takes you from "how to use Compose" into "how Compose actually works," tracing the AOSP source line by line through the compiler, runtime, and UI layers beneath every Composable, with practical, production-ready examples from the author's own Compose tooling and libraries. It then ties all three layers together into deep, real-world performance tuning, from stability inference to the skip decision. Fully updated for Kotlin 2.4.0 and Compose Compiler 2.4.0. [The Course: Jetpack Compose Mechanisms](https://doveletter.dev/course/compose) with 120+ practical questions with full answers and 240+ interactive assessments, +880 PDF page equivalents will enhance your Compose internals skills, and you can claim the certificate at the end.
-
-<a href="https://github.com/doveletter">
-<img src="https://github.com/user-attachments/assets/3ecd2a7b-9713-40cd-8817-fa568271cefa" width="13%" align="right"/>
-</a>
-
-## 🕊️ Dove Letter
-
-If you're eager to dive deeper into Kotlin and Android, explore [Dove Letter](https://github.com/doveletter), a private subscription repository where you can learn, discuss, and share knowledge. To get more details about this unique opportunity, check out the [Learn Kotlin and Android With Dove Letter](https://medium.com/@skydoves/learn-kotlin-and-android-with-dove-letter-26265da11903) article.
 
 ## Tech stack & Open-source libraries
 
@@ -76,7 +47,7 @@ If you're eager to dive deeper into Kotlin and Android, explore [Dove Letter](ht
 - [Sandwich](https://github.com/skydoves/sandwich): every network call returns `ApiResponse`, so an HTTP error and a transport failure are two inspectable results rather than one thrown exception. `changeListSync` logs the typed failure before it unwraps.
 - [Room](https://developer.android.com/kotlin/multiplatform/room) 3: the offline-first cache on every platform, FTS search included. The bundled native SQLite driver on Android, iOS and desktop; `androidx.sqlite:sqlite-web` over a Web Worker in the browser.
 - [DataStore](https://developer.android.com/topic/libraries/architecture/datastore): user preferences, with a kotlinx.serialization `OkioSerializer` in place of the JVM-only protobuf one. The browser has no filesystem, so it stores the same serialized bytes in `localStorage`.
-- [Landscapist](https://github.com/skydoves/landscapist): image loading on every target through `LandscapistImage` and its own engine. The engine decodes no SVG and every topic icon is one, so `landscapist-svg`'s `SvgImageDecoder` wraps the raster decoder and rasterises them (AndroidSVG on Android, Skia's `SVGDOM` elsewhere). Loading states use `ShimmerPlugin` from `landscapist-placeholder`, which takes the shape of the image it replaces. Upstream's fixed 80.dp spinner covered half of a news header and was clamped to a ring on a 32.dp topic icon.
+- [Landscapist](https://github.com/skydoves/landscapist): image loading on every target through `LandscapistImage` and its own engine. Every topic icon is an SVG, so `SvgImageFetcher` + `SvgImageDecoder` rasterise them into `FetchResult.Decoded` (AndroidSVG on Android, Skia's `SVGDOM` elsewhere). Loading states use `ShimmerPlugin` from `landscapist-placeholder`, which takes the shape of the image it replaces. Upstream's fixed 80.dp spinner covered half of a news header and was clamped to a ring on a 32.dp topic icon.
 - [Navigation 3](https://developer.android.com/guide/navigation/navigation-3): the back stack is a list of route objects the app owns. Upstream had already migrated to Navigation 3, so its multi-back-stack `Navigator`/`NavigationState` port over essentially unchanged, list-detail scene strategy and all.
 - [Compose Navigation Graph](https://github.com/skydoves/compose-nav-graph): extracts the navigation graph at compile time from `@NavDestination`/`@NavEdge`, so a destination or transition cannot change unnoticed.
 - [Compose HotSwan](https://hotswan.dev/): hot reload for the running Android app, wired as an opt-in Gradle flag.
@@ -102,7 +73,7 @@ Every module above is a Kotlin Multiplatform module whose `commonMain` holds the
 | Demo data | `assets/` + `AssetManager` | Compose Resources `Res.readBytes("files/…")` |
 | Database | Room 2 (Android) | Room 3; `sqlite-bundled` natively, `sqlite-web` in a Web Worker in the browser |
 | Preferences | Proto DataStore | DataStore + `OkioStorage`; `localStorage` in the browser |
-| Images | Coil 2 | Landscapist + `landscapist-svg` |
+| Images | Coil 2 | Landscapist + `SvgImageFetcher`/`SvgImageDecoder` |
 | Resources | `R.string` / `R.drawable` | Compose Resources, one `Res` per module |
 | Connectivity | `ConnectivityManager` | `ConnectivityManager` / `NWPathMonitor` / interface poll / `navigator.onLine` |
 | Time zone | `ACTION_TIMEZONE_CHANGED` | broadcast on Android, poll elsewhere |
@@ -114,7 +85,7 @@ Every module above is a Kotlin Multiplatform module whose `commonMain` holds the
 
 ### Running in a browser
 
-The web demo lives at **[skydoves.github.io/nowinandroid-kmp](https://skydoves.github.io/nowinandroid-kmp/)**.
+The web demo lives at **[aryapreetam.github.io/now-in-cmp](https://aryapreetam.github.io/now-in-cmp)**.
 [`deploy-web.yml`](.github/workflows/deploy-web.yml) builds `wasmJsBrowserDistribution` on every push
 to `main` and publishes it to GitHub Pages, so the demo is always the current state of the branch.
 
@@ -149,6 +120,9 @@ Search is Room's FTS4 index over titles, content, and topic descriptions. FTS4 h
 
 # Desktop
 ./gradlew :app:desktopApp:run
+
+# Desktop on Intel macOS (x86_64) — sqlite-bundled 2.7.0 dropped osx_x64 natives; supply 2.6.2's libsqliteJni.dylib via JAVA_TOOL_OPTIONS
+JAVA_TOOL_OPTIONS="-Dandroidx.sqlite.driver.bundled.path=/path/to/dir-with-libsqliteJni.dylib" ./gradlew :app:desktopApp:run
 
 # Desktop installers (dmg / msi / deb)
 ./gradlew :app:desktopApp:packageDistributionForCurrentOS
@@ -207,24 +181,6 @@ no navigating back to where you were.
 <img src="previews/hot-reload.gif" width="820"/>
 </p>
 
-## Find this library useful? :heart:
-Support it by joining __[stargazers](https://github.com/skydoves/nowinandroid-kmp/stargazers)__ for this repository. :star: <br>
-And __[follow](https://github.com/skydoves)__ me for my next creations! 🤩
-
 ## License
 
-```
-Designed and developed by 2026 skydoves (Jaewoong Eum)
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-```
+Apache License 2.0. See [LICENSE](./LICENSE) for details.

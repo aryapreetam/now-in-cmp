@@ -63,13 +63,13 @@ kotlin {
             api(libs.compose.nav.graph.annotations)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.landscapist.image)
-            implementation(libs.landscapist.svg)
         }
         getByName("wasmJsMain").dependencies {
             implementation(libs.kotlinx.browser)
         }
         androidMain.dependencies {
             implementation(libs.kotlinx.coroutines.android)
+            implementation(libs.androidsvg)
         }
         getByName("desktopMain").dependencies {
             implementation(libs.kotlinx.coroutines.swing)

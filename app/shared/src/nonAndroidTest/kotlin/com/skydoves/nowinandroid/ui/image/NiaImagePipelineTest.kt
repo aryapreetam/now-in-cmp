@@ -16,12 +16,20 @@
 
 package com.skydoves.nowinandroid.ui.image
 
+import com.skydoves.landscapist.core.ImageRequest
+import com.skydoves.landscapist.core.Landscapist
 import com.skydoves.landscapist.core.LandscapistConfig
 import com.skydoves.landscapist.core.decoder.DecodeResult
-import com.skydoves.landscapist.svg.SvgImageDecoder
+import com.skydoves.landscapist.core.decoder.RawImageData
+import com.skydoves.landscapist.core.model.DataSource
+import com.skydoves.landscapist.core.model.ImageResult
+import com.skydoves.landscapist.core.network.FetchResult
+import com.skydoves.landscapist.core.network.ImageFetcher
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
@@ -87,6 +95,57 @@ class NiaImagePipelineTest {
 
         assertTrue(result is DecodeResult.Error, "expected an error, got $result")
     }
+
+    @Test
+    fun `svg fetcher pre-decodes svg into Decoded result while leaving progressive default true`() = runTest {
+        val fetcher = SvgImageFetcher(FakeImageFetcher(topicIcon, mimeType = null))
+        val landscapist = Landscapist.builder()
+            .fetcher(fetcher)
+            .decoder(decoder)
+            .build()
+        val request = ImageRequest.builder()
+            .model("https://example.com/topic.svg")
+            .size(96, 48)
+            .build()
+
+        val results = landscapist.load(request).toList()
+        val success = results.filterIsInstance<ImageResult.Success>().lastOrNull()
+
+        assertTrue(request.progressiveEnabled)
+        assertTrue(success != null, "expected ImageResult.Success, got $results")
+        assertFalse(success.data is RawImageData, "SVG should be rasterized rather than raw bytes")
+        assertEquals(96, success.originalWidth)
+        assertEquals(48, success.originalHeight)
+    }
+
+    @Test
+    fun `svg fetcher passes raster payloads through as FetchResult Success`() = runTest {
+        val fetcher = SvgImageFetcher(FakeImageFetcher(ONE_PIXEL_PNG, mimeType = "image/png"))
+        val fetched = fetcher.fetch(ImageRequest.builder().model("https://example.com/pixel.png").build())
+
+        assertTrue(fetched is FetchResult.Success, "expected FetchResult.Success, got $fetched")
+        assertEquals("image/png", fetched.mimeType)
+    }
+
+    @Test
+    fun `svg fetcher turns invalid svg markup into FetchResult Error`() = runTest {
+        val fetcher = SvgImageFetcher(
+            FakeImageFetcher("<svg>broken".encodeToByteArray(), mimeType = "image/svg+xml"),
+        )
+        val fetched = fetcher.fetch(ImageRequest.builder().model("https://example.com/broken.svg").build())
+
+        assertTrue(fetched is FetchResult.Error, "expected FetchResult.Error, got $fetched")
+    }
+}
+
+private class FakeImageFetcher(private val payload: ByteArray, private val mimeType: String?) : ImageFetcher {
+    override fun canHandle(model: Any?): Boolean = true
+
+    override suspend fun fetch(request: ImageRequest): FetchResult = FetchResult.Success(
+        data = payload,
+        mimeType = mimeType,
+        dataSource = DataSource.NETWORK,
+    )
 }
 
 /** A 1x1 opaque PNG, small enough to inline and enough to prove the raster path end to end. */

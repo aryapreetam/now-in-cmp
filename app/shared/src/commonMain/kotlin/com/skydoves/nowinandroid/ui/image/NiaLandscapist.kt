@@ -17,11 +17,15 @@
 package com.skydoves.nowinandroid.ui.image
 
 import androidx.compose.runtime.Composable
+import com.skydoves.landscapist.core.ImageRequest
 import com.skydoves.landscapist.core.Landscapist
+import com.skydoves.landscapist.core.LandscapistConfig
 import com.skydoves.landscapist.core.NetworkConfig
 import com.skydoves.landscapist.core.cache.DiskCache
+import com.skydoves.landscapist.core.decoder.DecodeResult
+import com.skydoves.landscapist.core.network.FetchResult
+import com.skydoves.landscapist.core.network.ImageFetcher
 import com.skydoves.landscapist.core.network.KtorImageFetcher
-import com.skydoves.landscapist.svg.SvgImageDecoder
 import io.ktor.client.HttpClient
 
 /**
@@ -31,17 +35,60 @@ import io.ktor.client.HttpClient
  * to a default instance. That composition local is the override mechanism on every platform.
  *
  * Two things are deliberate here: the fetcher is handed the app's own Ktor client rather than
- * letting Landscapist start a second HTTP stack, and [SvgImageDecoder] wraps the raster decoder so
- * the SVG topic icons render, because Landscapist's engine has no SVG path of its own.
+ * letting Landscapist start a second HTTP stack, and [SvgImageFetcher] + [SvgImageDecoder] handle
+ * SVG topic icons via `FetchResult.Decoded` so Landscapist 2.9.x's default progressive decoder does
+ * not bypass SVG rasterization (keeping raster progressive decoding and UI code untouched).
  */
 @Composable
 internal fun rememberNiaLandscapist(httpClient: HttpClient): Landscapist = rememberLandscapist(httpClient)
 
-internal fun buildNiaLandscapist(httpClient: HttpClient, diskCache: DiskCache?): Landscapist = Landscapist.builder()
-    .fetcher(KtorImageFetcher(httpClient, NetworkConfig()))
-    .decoder(SvgImageDecoder())
-    .apply { diskCache?.let { diskCache(it) } }
-    .build()
+internal fun buildNiaLandscapist(httpClient: HttpClient, diskCache: DiskCache?): Landscapist {
+    val svgDecoder = SvgImageDecoder()
+    val config = LandscapistConfig()
+    return Landscapist.builder()
+        .config(config)
+        .fetcher(SvgImageFetcher(KtorImageFetcher(httpClient, NetworkConfig()), svgDecoder, config))
+        .decoder(svgDecoder)
+        .apply { diskCache?.let { diskCache(it) } }
+        .build()
+}
+
+/**
+ * Wraps [delegate] to pre-decode SVG responses into [FetchResult.Decoded], short-circuiting
+ * Landscapist 2.9.x's progressive decoder (which otherwise claims all non-animated payloads before
+ * invoking [ImageDecoder]) while forwarding raster responses unchanged.
+ */
+internal class SvgImageFetcher(
+    private val delegate: ImageFetcher,
+    private val svgDecoder: SvgImageDecoder = SvgImageDecoder(),
+    private val config: LandscapistConfig = LandscapistConfig(),
+) : ImageFetcher {
+
+    override fun canHandle(model: Any?): Boolean = delegate.canHandle(model)
+
+    override suspend fun fetch(request: ImageRequest): FetchResult {
+        val result = delegate.fetch(request)
+        if (result !is FetchResult.Success || !isSvg(result.data, result.mimeType)) {
+            return result
+        }
+        return when (
+            val decoded = svgDecoder.decodeSvg(
+                data = result.data,
+                targetWidth = request.targetWidth,
+                targetHeight = request.targetHeight,
+                config = config,
+            )
+        ) {
+            is DecodeResult.Success -> FetchResult.Decoded(
+                image = decoded.bitmap,
+                width = decoded.width,
+                height = decoded.height,
+                dataSource = result.dataSource,
+            )
+            is DecodeResult.Error -> FetchResult.Error(decoded.throwable)
+        }
+    }
+}
 
 /**
  * The disk cache differs by platform: Android needs a `Context` to find its cache directory, and
