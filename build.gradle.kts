@@ -29,4 +29,11 @@ plugins {
     alias(libs.plugins.spotless) apply false
     alias(libs.plugins.compose.nav.graph) apply false
     alias(libs.plugins.hotswan.compiler) apply false
+    id("io.github.aryapreetam.luta") version "0.0.2" apply false
+}
+
+subprojects {
+    pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
+        apply(plugin = "io.github.aryapreetam.luta")
+    }
 }
